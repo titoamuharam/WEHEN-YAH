@@ -1,0 +1,310 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+    height:90vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ffffff,
+    #ffffff
+    );
+
+}
+
+
+.container{
+
+    text-align:center;
+
+}
+
+.envelope{
+
+    position:relative;
+
+    width:360px;
+    height:240px;
+
+    background:#f4ead7;
+
+    border-radius:8px;
+
+    overflow:visible;
+
+    transition:1s;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.18);
+
+}
+
+
+/* Bagian bawah amplop */
+
+.envelope::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:0;
+    height:0;
+
+    border-left:180px solid transparent;
+    border-right:180px solid transparent;
+    border-bottom:135px solid #e8d8bc;
+
+    z-index:2;
+
+}
+
+
+/* Lipatan kiri-kanan */
+
+.envelope::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:0;
+    height:0;
+
+    border-left:180px solid #ddc9a7;
+    border-top:120px solid transparent;
+
+    z-index:1;
+
+}
+
+.flap{
+
+    position:absolute;
+
+    top:0;
+
+    width:0;
+
+    height:0;
+
+    border-left:160px solid transparent;
+
+    border-right:160px solid transparent;
+
+    border-top:120px solid #000000;
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:3;
+
+}
+
+
+
+.letter{
+
+    position:absolute;
+
+    background:white;
+
+    width:450px;
+
+    min-height:450px;
+
+    left:50%;
+    top:30px;
+
+    transform:
+    translateX(-50%)
+    translateY(200px);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    transition:1s;
+
+    opacity:0;
+
+    z-index:5;
+
+    pointer-events:none;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+
+    text-align:center;
+
+}
+
+
+.letter h1{
+
+    margin:130px 0 40px 0;
+
+    font-size:36px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    color:#020202;
+
+}
+
+
+.message{
+
+    text-align:left;
+
+}
+
+
+.message p{
+
+    color:#555;
+
+    line-height:1.7;
+
+    margin-bottom:15px;
+
+}
+
+.open .flap{
+
+    transform:rotateX(180deg);
+
+}
+
+
+
+.open .letter{
+
+    transform:
+    translateX(-50%)
+    translateY(-80px);
+
+    opacity:1;
+
+}
+
+
+
+button{
+
+    position:relative;
+
+    z-index:10;
+
+    margin-top:120px;
+
+    padding:15px 35px;
+
+    border: 2px;
+
+    border-radius:30px;
+
+    background:white;
+
+    color:#000000;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+}
+
+
+button:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+.heart{
+
+    position:absolute;
+
+    font-size:30px;
+
+    animation:fly 2s forwards;
+
+}
+
+
+
+@keyframes fly{
+
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        transform:translateY(-300px);
+
+        opacity:0;
+
+    }
+
+}
+
+.open .flap{
+
+    opacity:0;
+
+}
+
+
+.open{
+
+    background:transparent;
+
+}
+
+
+.open::before{
+
+    opacity:0;
+
+}
+
+.open.envelope{
+
+    background:transparent;
+
+}
